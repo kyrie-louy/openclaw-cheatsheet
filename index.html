@@ -7,34 +7,48 @@
 <meta name="description" content="OpenClaw 速查表 - 按使用场景组织的中文快速参考，突出免 onboard 的精准操作命令">
 <meta name="keywords" content="OpenClaw, cheatsheet, 速查表, AI, CLI, channels, models, gateway">
 <meta property="og:title" content="OpenClaw 速查表">
-<meta property="og:description" content="按"我想做什么"组织 · 突出免 onboard 的精准操作命令">
+<meta property="og:description" content="OpenClaw 中文速查表 — 命令行 · 会话内 · 机制 · 进阶">
 <meta property="og:type" content="website">
 <style>
 :root {
-  --bg: #faf8f5;
+  --bg: #F5F5F7;
   --card-bg: #ffffff;
   --text: #1a1a1a;
-  --text-secondary: #555;
-  --accent: #da7756;
-  --accent-light: #f5e6df;
-  --border: #e5e0da;
-  --tag-bg: #f0ebe5;
-  --code-bg: #f5f2ee;
-  --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --accent: #EF4444;
+  --accent-dark: #DC2626;
+  --accent-light: #FEE2E2;
+  --border: #e5e7eb;
+  --tag-bg: #f3f4f6;
+  --code-bg: #f9fafb;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
   --radius: 8px;
+  --header-bg: #0A0A0A;
+  --header-text: #ffffff;
+  --header-muted: #a1a1aa;
+  --qr-bg: #ffffff;
+  --section-label-bg: #18181b;
 }
 
 [data-theme="dark"] {
-  --bg: #1a1a1a;
-  --card-bg: #252525;
-  --text: #e8e4e0;
-  --text-secondary: #aaa;
-  --accent: #e08a6d;
-  --accent-light: #3a2a22;
-  --border: #383838;
-  --tag-bg: #333;
-  --code-bg: #2a2a2a;
-  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  --bg: #0A0A0A;
+  --card-bg: #18181b;
+  --text: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #EF4444;
+  --accent-dark: #DC2626;
+  --accent-light: #3b1114;
+  --border: #27272a;
+  --tag-bg: #27272a;
+  --code-bg: #1c1c1f;
+  --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --header-bg: #000000;
+  --qr-bg: #18181b;
+  --section-label-bg: #27272a;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -47,29 +61,107 @@ body {
   transition: background 0.2s, color 0.2s;
 }
 
-/* Header */
+/* ===== Header ===== */
 .header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 2.5rem 1rem 1.5rem;
   text-align: center;
-  padding: 2rem 1rem 1rem;
-  max-width: 900px;
+}
+.header-inner {
+  max-width: 1100px;
   margin: 0 auto;
 }
-.header h1 {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 0.3rem;
+.header-logo {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
-.header p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+.header-logo .icon {
+  font-size: 2.4rem;
+}
+.header-logo .brand {
+  text-transform: uppercase;
+  font-style: italic;
+}
+.header-logo .brand-accent {
+  color: var(--accent);
 }
 
-/* Controls */
+/* Main nav */
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.header-nav-btn {
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #3f3f46;
+  background: transparent;
+  color: #d4d4d8;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.header-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(239,68,68,0.08);
+}
+.header-nav-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Sub-nav */
+.sub-nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem 0;
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+.sub-nav.visible {
+  display: flex;
+}
+.sub-nav-btn {
+  padding: 0.25rem 0.65rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+.sub-nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.sub-nav-btn.active {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  border-color: var(--accent);
+}
+
+/* ===== Controls bar ===== */
 .controls {
-  max-width: 900px;
-  margin: 1rem auto;
-  padding: 0 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.8rem 1rem 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -78,40 +170,21 @@ body {
 .search-box {
   flex: 1;
   min-width: 200px;
-  padding: 0.6rem 1rem;
+  padding: 0.55rem 1rem;
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   background: var(--card-bg);
   color: var(--text);
   outline: none;
   transition: border-color 0.2s;
 }
 .search-box:focus { border-color: var(--accent); }
-.search-box::placeholder { color: var(--text-secondary); opacity: 0.7; }
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.tag {
-  padding: 0.3rem 0.7rem;
-  border-radius: 99px;
-  font-size: 0.8rem;
-  cursor: pointer;
-  border: 1.5px solid var(--border);
-  background: var(--card-bg);
-  color: var(--text-secondary);
-  transition: all 0.15s;
-  user-select: none;
-}
-.tag:hover { border-color: var(--accent); color: var(--accent); }
-.tag.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.search-box::placeholder { color: var(--text-muted); }
 
 .theme-btn {
-  padding: 0.3rem 0.7rem;
-  border-radius: 99px;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
   font-size: 0.85rem;
   cursor: pointer;
   border: 1.5px solid var(--border);
@@ -121,30 +194,121 @@ body {
 }
 .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* Main */
-.main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0.5rem 1rem 3rem;
+/* ===== Quick Reference ===== */
+.quick-ref {
+  max-width: 1100px;
+  margin: 1.2rem auto 0;
+  padding: 0 1rem;
 }
+.quick-ref-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+}
+.quick-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+.qr-card {
+  background: var(--qr-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 0.9rem;
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.qr-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+.qr-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.qr-card-header .qr-icon { font-size: 1rem; }
+.qr-card-header .qr-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.qr-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.12rem 0;
+  gap: 0.5rem;
+}
+.qr-item code {
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 0.75rem;
+  color: var(--accent-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.qr-item .qr-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ===== Main content ===== */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 3rem;
+}
+
+/* Section block label */
+.block-label {
+  display: inline-block;
+  background: var(--section-label-bg);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  margin-bottom: 0.7rem;
+  margin-top: 1.8rem;
+}
+.block-label:first-child { margin-top: 0; }
 
 /* Section */
 .section {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
+  scroll-margin-top: 1rem;
 }
 .section-title {
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.section-title .section-icon {
   color: var(--accent);
-  margin-bottom: 0.6rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 2px solid var(--accent-light);
 }
 
 /* Cards grid */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 0.75rem;
 }
 
@@ -157,22 +321,24 @@ body {
   box-shadow: var(--shadow);
   transition: box-shadow 0.15s, opacity 0.2s;
 }
-.card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.card:hover { box-shadow: var(--shadow-md); }
 .card h3 {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 0.4rem;
 }
 .card p, .card li {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
 .card ul { list-style: none; padding: 0; }
-.card li { padding: 0.15rem 0; }
+.card li { padding: 0.12rem 0; }
 .card code {
   font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  color: var(--accent-dark);
+  font-weight: 600;
   background: var(--code-bg);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
@@ -183,7 +349,7 @@ body {
   padding: 0.4rem 0.6rem;
   background: var(--accent-light);
   border-radius: 6px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
 }
 .card .prompt-block {
@@ -191,10 +357,11 @@ body {
   padding: 0.5rem 0.7rem;
   background: var(--code-bg);
   border-radius: 6px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
   line-height: 1.6;
-  color: var(--text);
+  color: var(--accent-dark);
+  font-weight: 600;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -206,35 +373,58 @@ body {
 .table-card table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 .table-card th {
   text-align: left;
-  padding: 0.4rem 0.6rem;
+  padding: 0.35rem 0.6rem;
   border-bottom: 2px solid var(--border);
   font-weight: 600;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .table-card td {
-  padding: 0.4rem 0.6rem;
+  padding: 0.35rem 0.6rem;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
 .table-card tr:last-child td { border-bottom: none; }
 .table-card code {
   font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  color: var(--accent-dark);
+  font-weight: 600;
   background: var(--code-bg);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
+}
+
+/* Layer badge */
+.layer-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+.layer-badge.user-ctrl {
+  background: #16a34a;
+}
+.layer-badge.framework {
+  background: #6b7280;
 }
 
 /* No results */
 .no-results {
   text-align: center;
   padding: 2rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   display: none;
 }
 
@@ -244,55 +434,146 @@ body {
 /* Print */
 @media print {
   body { background: #fff; color: #000; font-size: 11pt; }
-  .controls, .theme-btn { display: none !important; }
-  .header { padding: 0.5rem 0; }
-  .header h1 { font-size: 16pt; }
+  .controls, .theme-btn, .header-nav, .sub-nav { display: none !important; }
+  .header { padding: 0.5rem 0; background: #111; }
+  .header-logo { font-size: 16pt; }
   .main { padding: 0; }
+  .quick-ref-grid { grid-template-columns: repeat(3, 1fr); }
   .section { page-break-inside: avoid; margin-bottom: 1rem; }
   .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
   .cards { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
   .table-card { grid-column: 1 / -1; }
-  [data-theme="dark"] { --bg: #fff; --card-bg: #fff; --text: #000; --text-secondary: #333; --border: #ccc; --code-bg: #f0f0f0; --accent-light: #f5e6df; }
 }
 
 /* Responsive */
-@media (max-width: 600px) {
-  .header h1 { font-size: 1.4rem; }
+@media (max-width: 768px) {
+  .header-logo { font-size: 1.6rem; }
+  .header-logo .icon { font-size: 1.8rem; }
+  .quick-ref-grid { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
   .controls { flex-direction: column; }
   .search-box { width: 100%; }
+  .header-nav { gap: 0.3rem; }
+  .header-nav-btn { font-size: 0.75rem; padding: 0.3rem 0.6rem; }
+  .sub-nav { gap: 0.25rem; }
+  .sub-nav-btn { font-size: 0.7rem; padding: 0.2rem 0.5rem; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .quick-ref-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
 <body>
 
+<!-- ===== HEADER ===== -->
 <div class="header">
-  <h1>OpenClaw 速查表</h1>
-  <p>按"我想做什么"组织 · 突出免 onboard 的精准操作命令</p>
+  <div class="header-inner">
+    <div class="header-logo">
+      <span class="icon">🦞</span>
+      <span class="brand">Open<span class="brand-accent">Claw</span> Cheatsheet</span>
+    </div>
+    <div class="header-nav" id="tags">
+      <button class="header-nav-btn active" data-section="all">全部</button>
+      <button class="header-nav-btn" data-section="cli">命令行操作</button>
+      <button class="header-nav-btn" data-section="session">会话内</button>
+      <button class="header-nav-btn" data-section="mechanism">机制</button>
+      <button class="header-nav-btn" data-section="advanced">进阶</button>
+    </div>
+  </div>
 </div>
 
+<!-- ===== SUB-NAV ===== -->
+<div class="sub-nav" id="subNav"></div>
+
+<!-- ===== CONTROLS ===== -->
 <div class="controls">
-  <input type="text" class="search-box" placeholder="搜索：输入中文关键词或英文命令..." id="search">
-  <div class="tags" id="tags">
-    <span class="tag active" data-section="all">全部</span>
-    <span class="tag" data-section="quick-start">快速上手</span>
-    <span class="tag" data-section="channels">频道管理</span>
-    <span class="tag" data-section="models">模型管理</span>
-    <span class="tag" data-section="slash">Slash 命令</span>
-    <span class="tag" data-section="config">配置管理</span>
-    <span class="tag" data-section="gateway">Gateway</span>
-    <span class="tag" data-section="advanced">高级功能</span>
-    <span class="tag" data-section="workspace">工作区文件</span>
-    <span class="tag" data-section="troubleshoot">排障速查</span>
-  </div>
+  <input type="text" class="search-box" placeholder="搜索：输入中文关键词或英文命令...（按 / 聚焦）" id="search">
   <button class="theme-btn" id="themeToggle" title="切换主题">🌙</button>
 </div>
 
+<!-- ===== QUICK REFERENCE ===== -->
+<div class="quick-ref" id="quickRef">
+  <div class="quick-ref-title">Quick Reference — 速览</div>
+  <div class="quick-ref-grid">
+
+    <div class="qr-card" data-jump="install">
+      <div class="qr-card-header">
+        <span class="qr-icon">📦</span>
+        <span class="qr-title">安装 / 启动</span>
+      </div>
+      <div class="qr-item"><code>npm i -g openclaw@latest</code><span class="qr-desc">安装/更新</span></div>
+      <div class="qr-item"><code>openclaw onboard</code><span class="qr-desc">首次设置</span></div>
+      <div class="qr-item"><code>openclaw gateway --port 18789</code><span class="qr-desc">启动网关</span></div>
+      <div class="qr-item"><code>openclaw tui</code><span class="qr-desc">终端界面</span></div>
+    </div>
+
+    <div class="qr-card" data-jump="channels">
+      <div class="qr-card-header">
+        <span class="qr-icon">📡</span>
+        <span class="qr-title">频道管理</span>
+      </div>
+      <div class="qr-item"><code>channels list</code><span class="qr-desc">查看频道</span></div>
+      <div class="qr-item"><code>channels add --channel &lt;x&gt;</code><span class="qr-desc">添加频道</span></div>
+      <div class="qr-item"><code>channels remove --channel &lt;x&gt;</code><span class="qr-desc">移除频道</span></div>
+      <div class="qr-item"><code>channels status --probe</code><span class="qr-desc">健康检查</span></div>
+    </div>
+
+    <div class="qr-card" data-jump="models">
+      <div class="qr-card-header">
+        <span class="qr-icon">🤖</span>
+        <span class="qr-title">模型管理</span>
+      </div>
+      <div class="qr-item"><code>models list --all</code><span class="qr-desc">列出模型</span></div>
+      <div class="qr-item"><code>models set &lt;model&gt;</code><span class="qr-desc">设置默认</span></div>
+      <div class="qr-item"><code>models scan</code><span class="qr-desc">扫描可用</span></div>
+      <div class="qr-item"><code>/model &lt;m&gt;</code><span class="qr-desc">会话内切换</span></div>
+    </div>
+
+    <div class="qr-card" data-jump="slash">
+      <div class="qr-card-header">
+        <span class="qr-icon">⚡</span>
+        <span class="qr-title">Slash 命令</span>
+      </div>
+      <div class="qr-item"><code>/status</code><span class="qr-desc">会话状态</span></div>
+      <div class="qr-item"><code>/compact</code><span class="qr-desc">压缩上下文</span></div>
+      <div class="qr-item"><code>/new</code><span class="qr-desc">新会话</span></div>
+      <div class="qr-item"><code>/think</code><span class="qr-desc">深度推理</span></div>
+    </div>
+
+    <div class="qr-card" data-jump="system-prompt">
+      <div class="qr-card-header">
+        <span class="qr-icon">🧠</span>
+        <span class="qr-title">System Prompt</span>
+      </div>
+      <div class="qr-item"><code>9 层架构</code><span class="qr-desc">提示词结构</span></div>
+      <div class="qr-item"><code>Layer 7</code><span class="qr-desc">工作区文件</span></div>
+      <div class="qr-item"><code>Layer 8</code><span class="qr-desc">Hook 注入</span></div>
+      <div class="qr-item"><code>SOUL.md</code><span class="qr-desc">人设语气</span></div>
+    </div>
+
+    <div class="qr-card" data-jump="troubleshoot">
+      <div class="qr-card-header">
+        <span class="qr-icon">🔧</span>
+        <span class="qr-title">排障速查</span>
+      </div>
+      <div class="qr-item"><code>doctor --deep --yes</code><span class="qr-desc">万能修复</span></div>
+      <div class="qr-item"><code>status --all --deep</code><span class="qr-desc">全面诊断</span></div>
+      <div class="qr-item"><code>/compact</code><span class="qr-desc">上下文满</span></div>
+      <div class="qr-item"><code>channels status --probe</code><span class="qr-desc">频道断连</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
 <div class="main" id="main">
 
-  <!-- A. 快速上手 -->
-  <div class="section" data-section="quick-start" data-search="安装 启动 开始 入门 install npm onboard 首次 设置 gateway tui dashboard">
-    <div class="section-title">A. 快速上手</div>
+  <!-- ==================== BLOCK B: CLI OPERATIONS ==================== -->
+  <div class="block-label" id="block-cli">B · 命令行操作</div>
+
+  <!-- 安装 / 更新 -->
+  <div class="section" id="install" data-section="cli" data-search="安装 启动 开始 入门 install npm onboard 首次 设置 gateway tui dashboard 更新 update">
+    <div class="section-title"><span class="section-icon">📦</span> 安装与启动</div>
     <div class="cards">
       <div class="card" data-search="安装 install npm 更新 update">
         <h3>安装 / 更新</h3>
@@ -318,9 +599,33 @@ body {
     </div>
   </div>
 
-  <!-- B. 频道管理 -->
-  <div class="section" data-section="channels" data-search="频道 channel 通道 消息 聊天 添加 删除 免onboard 不用onboard">
-    <div class="section-title">B. 频道管理 — 核心痛点：不用 onboard 也能增删频道</div>
+  <!-- Gateway 管理 -->
+  <div class="section" id="gateway" data-section="cli" data-search="gateway 网关 服务 管理 日志 logs start stop restart status install uninstall health probe discover">
+    <div class="section-title"><span class="section-icon">🌐</span> Gateway 管理</div>
+    <div class="cards">
+      <div class="card table-card" data-search="start stop restart status 启动 停止 重启 状态 install uninstall 安装 卸载 health probe discover 健康 探测 发现">
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw gateway start|stop|restart</code></td><td>服务管理</td></tr>
+            <tr><td><code>openclaw gateway status</code></td><td>状态检查</td></tr>
+            <tr><td><code>openclaw gateway install|uninstall</code></td><td>安装/卸载服务</td></tr>
+            <tr><td><code>openclaw gateway health|probe|discover</code></td><td>健康检查 / 探测 / 发现</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" data-search="日志 logs follow json limit 跟踪 实时">
+        <h3>日志查看</h3>
+        <div class="prompt-block">openclaw logs --follow          # 实时跟踪
+openclaw logs --json            # JSON 格式
+openclaw logs --limit &lt;n&gt;       # 限制行数</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 频道管理 -->
+  <div class="section" id="channels" data-section="cli" data-search="频道 channel 通道 消息 聊天 添加 删除 免onboard 不用onboard">
+    <div class="section-title"><span class="section-icon">📡</span> 频道管理 — 免 onboard 增删频道</div>
     <div class="cards">
       <div class="card table-card" data-search="查看 列表 list 状态 status 检查 健康 probe 日志 logs">
         <h3>查看与诊断</h3>
@@ -365,9 +670,9 @@ body {
     </div>
   </div>
 
-  <!-- C. 模型管理 -->
-  <div class="section" data-section="models" data-search="模型 model 切换 设置 认证 auth 扫描 scan fallback">
-    <div class="section-title">C. 模型管理</div>
+  <!-- 模型管理 -->
+  <div class="section" id="models" data-section="cli" data-search="模型 model 切换 设置 认证 auth 扫描 scan fallback">
+    <div class="section-title"><span class="section-icon">🤖</span> 模型管理</div>
     <div class="cards">
       <div class="card table-card" data-search="列表 list 状态 status 设置 set 图像 image scan 扫描 probe">
         <h3>查看与切换</h3>
@@ -403,17 +708,56 @@ body {
           </tbody>
         </table>
       </div>
-      <div class="card" data-search="会话 临时 切换 slash model">
-        <h3>会话内临时切换</h3>
-        <div class="prompt-block">/model &lt;model&gt;</div>
-        <div class="tip">仅对当前会话生效，不改变全局设置</div>
+    </div>
+  </div>
+
+  <!-- 配置管理 -->
+  <div class="section" id="config" data-section="cli" data-search="配置 config 设置 免onboard 不用onboard 精准 操作 configure get set unset validate file">
+    <div class="section-title"><span class="section-icon">⚙️</span> 配置管理 — 免 onboard 精准操作</div>
+    <div class="cards">
+      <div class="card table-card" data-search="get set unset validate file 获取 设置 取消 验证 文件 路径 交互 向导 configure">
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw config get &lt;path&gt;</code></td><td>获取某个配置项</td></tr>
+            <tr><td><code>openclaw config set &lt;path&gt; &lt;value&gt;</code></td><td>设置某个配置项</td></tr>
+            <tr><td><code>openclaw config unset &lt;path&gt;</code></td><td>取消某个配置项</td></tr>
+            <tr><td><code>openclaw config file</code></td><td>查看配置文件路径</td></tr>
+            <tr><td><code>openclaw config validate</code></td><td>验证配置合法性</td></tr>
+            <tr><td><code>openclaw configure</code></td><td>交互式配置向导</td></tr>
+          </tbody>
+        </table>
+        <div class="tip">配置文件位于 <code>~/.openclaw/openclaw.json</code></div>
       </div>
     </div>
   </div>
 
-  <!-- D. 会话内 Slash 命令 -->
-  <div class="section" data-section="slash" data-search="slash 命令 会话 斜杠 command">
-    <div class="section-title">D. 会话内 Slash 命令</div>
+  <!-- 日常运维 -->
+  <div class="section" id="ops" data-section="cli" data-search="运维 诊断 修复 更新 会话 profile 隔离 doctor status health sessions">
+    <div class="section-title"><span class="section-icon">🛠</span> 日常运维</div>
+    <div class="cards">
+      <div class="card table-card" data-search="doctor 修复 deep yes status 诊断 health 健康 update 更新 sessions 会话 active json profile 配置 隔离">
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw doctor --deep --yes</code></td><td>万能修复（自动确认）</td></tr>
+            <tr><td><code>openclaw status --all --deep</code></td><td>全面诊断</td></tr>
+            <tr><td><code>openclaw health --json</code></td><td>健康检查（JSON 格式）</td></tr>
+            <tr><td><code>openclaw update</code></td><td>更新版本</td></tr>
+            <tr><td><code>openclaw sessions [--active &lt;min&gt;] [--json]</code></td><td>会话管理</td></tr>
+            <tr><td><code>openclaw --profile &lt;name&gt;</code></td><td>隔离配置（多环境）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BLOCK C: IN-SESSION ==================== -->
+  <div class="block-label" id="block-session">C · 会话内操作</div>
+
+  <!-- Slash 命令 -->
+  <div class="section" id="slash" data-section="session" data-search="slash 命令 会话 斜杠 command status model new reset compact context stop config debug think verbose send tts subagents">
+    <div class="section-title"><span class="section-icon">⚡</span> Slash 命令</div>
     <div class="cards">
       <div class="card table-card" data-search="status model new reset compact context stop config debug think verbose send tts subagents 状态 模型 新会话 重置 压缩 上下文 中断 配置 调试 推理 发送 语音 子代理">
         <table>
@@ -440,74 +784,173 @@ body {
     </div>
   </div>
 
-  <!-- E. 配置管理 -->
-  <div class="section" data-section="config" data-search="配置 config 设置 免onboard 不用onboard 精准 操作 configure">
-    <div class="section-title">E. 配置管理 — 免 onboard 的精准操作</div>
+  <!-- ==================== BLOCK M: MECHANISM ==================== -->
+  <div class="block-label" id="block-mechanism">M · 机制</div>
+
+  <!-- System Prompt 9层架构 -->
+  <div class="section" id="system-prompt" data-section="mechanism" data-search="system prompt 系统提示词 架构 9层 layer 层 框架 核心 工具 技能 模型 协议 运行时 入站">
+    <div class="section-title"><span class="section-icon">🧠</span> System Prompt 架构（9 层）</div>
     <div class="cards">
-      <div class="card table-card" data-search="get set unset validate file 获取 设置 取消 验证 文件 路径 交互 向导 configure">
+      <div class="card table-card" data-search="layer 层 框架 核心 工具 技能 模型 协议 运行时 工作区 hook bootstrap 入站 上下文">
+        <h3>完整分层</h3>
         <table>
-          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <thead><tr><th>层</th><th>名称</th><th>内容</th><th>可控</th></tr></thead>
           <tbody>
-            <tr><td><code>openclaw config get &lt;path&gt;</code></td><td>获取某个配置项</td></tr>
-            <tr><td><code>openclaw config set &lt;path&gt; &lt;value&gt;</code></td><td>设置某个配置项</td></tr>
-            <tr><td><code>openclaw config unset &lt;path&gt;</code></td><td>取消某个配置项</td></tr>
-            <tr><td><code>openclaw config file</code></td><td>查看配置文件路径</td></tr>
-            <tr><td><code>openclaw config validate</code></td><td>验证配置合法性</td></tr>
-            <tr><td><code>openclaw configure</code></td><td>交互式配置向导</td></tr>
+            <tr><td><span class="layer-badge framework">L1</span></td><td>Framework Core</td><td>身份、工具规范、安全边界</td><td>框架生成</td></tr>
+            <tr><td><span class="layer-badge framework">L2</span></td><td>Tool Definitions</td><td>工具 JSON Schema 定义</td><td>框架生成</td></tr>
+            <tr><td><span class="layer-badge framework">L3</span></td><td>Skills Registry</td><td>自动扫描 <code>skills/</code> 目录</td><td>框架生成</td></tr>
+            <tr><td><span class="layer-badge framework">L4</span></td><td>Model Aliases</td><td>模型快捷别名映射</td><td>框架生成</td></tr>
+            <tr><td><span class="layer-badge framework">L5</span></td><td>Protocol Specs</td><td>Silent Replies / Heartbeats / Reply Tags</td><td>框架生成</td></tr>
+            <tr><td><span class="layer-badge framework">L6</span></td><td>Runtime Info</td><td>当前时间、模型、环境、channel</td><td>框架生成</td></tr>
+            <tr><td><span class="layer-badge user-ctrl">L7</span></td><td>Workspace Files</td><td>IDENTITY / SOUL / AGENTS / USER / MEMORY</td><td>用户可编辑</td></tr>
+            <tr><td><span class="layer-badge user-ctrl">L8</span></td><td>Bootstrap Hook</td><td>4 种 Hook 动态注入</td><td>用户可编程</td></tr>
+            <tr><td><span class="layer-badge framework">L9</span></td><td>Inbound Context</td><td>消息元信息、发送者、对话历史</td><td>框架生成</td></tr>
           </tbody>
         </table>
-        <div class="tip">配置文件位于 <code>~/.openclaw/openclaw.json</code></div>
+        <div class="tip">用户可控的是 Layer 7（静态文件）和 Layer 8（Hook 脚本），其余由框架自动生成</div>
+      </div>
+      <div class="card" data-search="数据流 流程 bootstrap 加载 组装">
+        <h3>数据流</h3>
+        <div class="prompt-block">Agent 启动
+  → attempt.ts 调用 buildBootstrapContextFiles()
+  → bootstrap-files.ts 加载 8 个默认文件
+  → applyBootstrapHookOverrides() 触发 Hook
+  → bootstrap-extra-files 追加额外文件
+  → 应用字符预算（单文件 20K / 总 150K）
+  → buildEmbeddedSystemPrompt() 构建 prompt
+  → before_prompt_build Hook 修改最终 prompt
+  → 发送给 LLM</div>
       </div>
     </div>
   </div>
 
-  <!-- F. Gateway 管理 -->
-  <div class="section" data-section="gateway" data-search="gateway 网关 服务 管理 日志 logs">
-    <div class="section-title">F. Gateway 管理</div>
+  <!-- 工作区文件 (Layer 7) -->
+  <div class="section" id="workspace" data-section="mechanism" data-search="工作区 文件 agents.md soul.md user.md identity.md memory.md tools.md heartbeat.md boot.md layer7 workspace">
+    <div class="section-title"><span class="section-icon">📄</span> 工作区文件（Layer 7）</div>
     <div class="cards">
-      <div class="card table-card" data-search="start stop restart status 启动 停止 重启 状态 install uninstall 安装 卸载 health probe discover 健康 探测 发现">
+      <div class="card table-card" data-search="AGENTS.md SOUL.md USER.md IDENTITY.md MEMORY.md TOOLS.md HEARTBEAT.md BOOT.md 代理 人设 语气 用户 偏好 名字 emoji 记忆 日志 工具 心跳 启动 检查 TELOS">
         <table>
-          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <thead><tr><th>文件</th><th>用途</th><th>说明</th></tr></thead>
           <tbody>
-            <tr><td><code>openclaw gateway start|stop|restart</code></td><td>服务管理</td></tr>
-            <tr><td><code>openclaw gateway status</code></td><td>状态检查</td></tr>
-            <tr><td><code>openclaw gateway install|uninstall</code></td><td>安装/卸载服务</td></tr>
-            <tr><td><code>openclaw gateway health|probe|discover</code></td><td>健康检查 / 探测 / 发现</td></tr>
+            <tr><td><code>IDENTITY.md</code></td><td>身份定义</td><td>名字、emoji、主题，使用 TELOS 框架</td></tr>
+            <tr><td><code>SOUL.md</code></td><td>人设与语气</td><td>人设、语气风格、行为边界</td></tr>
+            <tr><td><code>AGENTS.md</code></td><td>操作指令</td><td>代理操作规范、工作流</td></tr>
+            <tr><td><code>USER.md</code></td><td>用户偏好</td><td>用户信息、偏好设置</td></tr>
+            <tr><td><code>MEMORY.md</code></td><td>长期记忆</td><td>仅 DM 有效，由 MemOS 维护</td></tr>
+            <tr><td><code>memory/YYYY-MM-DD.md</code></td><td>每日记忆</td><td>每日记忆日志</td></tr>
+            <tr><td><code>TOOLS.md</code></td><td>工具笔记</td><td>本地工具使用说明</td></tr>
+            <tr><td><code>HEARTBEAT.md</code></td><td>心跳清单</td><td>心跳检查清单</td></tr>
+            <tr><td><code>BOOT.md</code></td><td>启动清单</td><td>启动检查清单</td></tr>
           </tbody>
         </table>
-      </div>
-      <div class="card" data-search="日志 logs follow json limit 跟踪 实时">
-        <h3>日志查看</h3>
-        <div class="prompt-block">openclaw logs --follow          # 实时跟踪
-openclaw logs --json            # JSON 格式
-openclaw logs --limit &lt;n&gt;       # 限制行数</div>
+        <div class="tip">这些是你能直接编辑的配置文件。推荐精简策略：用 checklist 代替长段落，避免重复框架已知信息</div>
       </div>
     </div>
   </div>
 
-  <!-- G. 日常运维 -->
-  <div class="section" data-section="advanced" data-search="运维 诊断 修复 更新 会话 profile 隔离">
-    <div class="section-title">G. 日常运维</div>
+  <!-- Bootstrap Hook (Layer 8) -->
+  <div class="section" id="hooks" data-section="mechanism" data-search="hook bootstrap 钩子 注入 动态 agent before_prompt_build extra-files bootstrapMaxChars layer8">
+    <div class="section-title"><span class="section-icon">🪝</span> Bootstrap Hook 系统（Layer 8）</div>
     <div class="cards">
-      <div class="card table-card" data-search="doctor 修复 deep yes status 诊断 health 健康 update 更新 sessions 会话 active json profile 配置 隔离">
+      <div class="card table-card" data-search="agent:bootstrap 内部 hook 注册 插件 workspace hooks 目录 bootstrapFiles 增删改 重排序">
+        <h3>1. agent:bootstrap — 文件级控制</h3>
         <table>
-          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <thead><tr><th>属性</th><th>内容</th></tr></thead>
           <tbody>
-            <tr><td><code>openclaw doctor --deep --yes</code></td><td>万能修复（自动确认）</td></tr>
-            <tr><td><code>openclaw status --all --deep</code></td><td>全面诊断</td></tr>
-            <tr><td><code>openclaw health --json</code></td><td>健康检查（JSON 格式）</td></tr>
-            <tr><td><code>openclaw update</code></td><td>更新版本</td></tr>
-            <tr><td><code>openclaw sessions [--active &lt;min&gt;] [--json]</code></td><td>会话管理</td></tr>
-            <tr><td><code>openclaw --profile &lt;name&gt;</code></td><td>隔离配置（多环境）</td></tr>
+            <tr><td>触发位置</td><td><code>bootstrap-hooks.ts</code> → <code>applyBootstrapHookOverrides()</code></td></tr>
+            <tr><td>能力</td><td>完全控制 bootstrapFiles 数组（增删改、重排序、修改内容）</td></tr>
+            <tr><td>注册者</td><td>OpenClaw 插件、Workspace Hooks（<code>~/.openclaw/workspace-*/hooks/</code>）、内部模块</td></tr>
+          </tbody>
+        </table>
+        <div class="prompt-block">registerInternalHook("agent:bootstrap", (event) => {
+  const ctx = event.context;
+  ctx.bootstrapFiles = [
+    { path: "CUSTOM.md", content: "自定义内容" }
+  ];
+});</div>
+      </div>
+      <div class="card" data-search="bootstrap-extra-files bundled 追加 额外 配置 paths">
+        <h3>2. bootstrap-extra-files — 追加文件</h3>
+        <p>只追加文件，不修改现有文件。通过配置文件指定：</p>
+        <div class="prompt-block">{
+  "hooks": {
+    "bootstrap-extra-files": {
+      "enabled": true,
+      "paths": ["extra/*.md", "docs/CONTEXT.md"]
+    }
+  }
+}</div>
+      </div>
+      <div class="card" data-search="before_prompt_build plugin prompt prepend systemPrompt 覆盖 实时 上下文 天气 时间">
+        <h3>3. before_prompt_build — Prompt 级控制</h3>
+        <p>在系统提示词构建后、发送给 LLM 前修改最终 prompt</p>
+        <div class="prompt-block">on("before_prompt_build", (event, ctx) => {
+  return {
+    prependContext: `当前时间：${new Date()}`,
+    systemPrompt: "覆盖系统提示词"  // 可选
+  };
+});</div>
+      </div>
+      <div class="card" data-search="bootstrapMaxChars bootstrapTotalMaxChars 预算 字符 截断 限制 token">
+        <h3>4. bootstrapMaxChars — 预算控制</h3>
+        <p>控制字符预算，超出部分按 头70% + 尾20% 截断</p>
+        <div class="prompt-block">{
+  "agents": {
+    "defaults": {
+      "bootstrapMaxChars": 20000,
+      "bootstrapTotalMaxChars": 150000
+    }
+  }
+}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 协议规范 -->
+  <div class="section" id="protocols" data-section="mechanism" data-search="协议 protocol silent reply heartbeat reply tags NO_REPLY HEARTBEAT_OK 静默 心跳 回复 标签">
+    <div class="section-title"><span class="section-icon">📋</span> 协议规范（Layer 5）</div>
+    <div class="cards">
+      <div class="card" data-search="silent reply NO_REPLY 静默 不回复">
+        <h3>Silent Replies</h3>
+        <p>当收到不需要回复的消息（如"收到"），Agent 返回 <code>NO_REPLY</code> 而非生成回复</p>
+      </div>
+      <div class="card" data-search="heartbeat 心跳 HEARTBEAT_OK 健康 存活">
+        <h3>Heartbeats</h3>
+        <p>系统发送 <code>[Heartbeat Poll]</code>，Agent 返回 <code>HEARTBEAT_OK</code> 确认存活</p>
+      </div>
+      <div class="card" data-search="reply tags 回复 标签 reply_to_current 引用">
+        <h3>Reply Tags</h3>
+        <p>使用 <code>[[reply_to_current]]</code> 标签控制消息回复目标</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关键路径 -->
+  <div class="section" id="paths" data-section="mechanism" data-search="路径 文件 目录 配置 工作区 凭据 日志 log credentials workspace agents">
+    <div class="section-title"><span class="section-icon">📂</span> 关键路径</div>
+    <div class="cards">
+      <div class="card table-card" data-search="openclaw.json 主配置 workspace 工作区 agents 代理 credentials 凭据 oauth api 日志 log gateway tmp">
+        <table>
+          <thead><tr><th>路径</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>~/.openclaw/openclaw.json</code></td><td>主配置文件</td></tr>
+            <tr><td><code>~/.openclaw/workspace/</code></td><td>默认工作区</td></tr>
+            <tr><td><code>~/.openclaw/workspace-*/hooks/</code></td><td>Workspace Hooks 目录</td></tr>
+            <tr><td><code>~/.openclaw/agents/&lt;id&gt;/</code></td><td>代理状态</td></tr>
+            <tr><td><code>~/.openclaw/credentials/</code></td><td>OAuth / API 密钥</td></tr>
+            <tr><td><code>/tmp/openclaw/openclaw-YYYY-MM-DD.log</code></td><td>Gateway 日志</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- H. 高级功能 -->
-  <div class="section" data-section="advanced" data-search="高级 agents skills plugins hooks memory cron browser sandbox security secrets pairing devices message 代理 技能 插件 钩子 记忆 定时 浏览器 沙箱 安全 密钥 配对 设备 消息">
-    <div class="section-title">H. 高级功能</div>
+  <!-- ==================== BLOCK D: ADVANCED ==================== -->
+  <div class="block-label" id="block-advanced">D · 进阶使用技巧</div>
+
+  <!-- 高级功能 -->
+  <div class="section" id="advanced-features" data-section="advanced" data-search="高级 agents skills plugins 代理 技能 插件">
+    <div class="section-title"><span class="section-icon">🧩</span> Agents / Skills / Plugins</div>
     <div class="cards">
       <div class="card" data-search="agents 代理 列表 添加 删除 绑定 agent bind unbind bindings">
         <h3>Agents 代理</h3>
@@ -521,8 +964,14 @@ openclaw logs --limit &lt;n&gt;       # 限制行数</div>
         <h3>Plugins 插件</h3>
         <p><code>plugins list|info|install|enable|disable|doctor</code></p>
       </div>
+    </div>
+  </div>
+
+  <div class="section" id="hooks-cli" data-section="advanced" data-search="hooks 钩子 memory 记忆 cron 定时">
+    <div class="section-title"><span class="section-icon">🔗</span> Hooks / Memory / Cron</div>
+    <div class="cards">
       <div class="card" data-search="hooks 钩子 启用 禁用 安装 更新 check enable disable">
-        <h3>Hooks 钩子</h3>
+        <h3>Hooks CLI 管理</h3>
         <p><code>hooks list|enable|disable|info|check|install|update</code></p>
       </div>
       <div class="card" data-search="memory 记忆 索引 搜索 index search status">
@@ -533,6 +982,12 @@ openclaw logs --limit &lt;n&gt;       # 限制行数</div>
         <h3>Cron 定时任务</h3>
         <p><code>cron list|add|edit|rm|enable|disable|runs|run</code></p>
       </div>
+    </div>
+  </div>
+
+  <div class="section" id="browser-sandbox-security" data-section="advanced" data-search="browser 浏览器 sandbox 沙箱 security 安全 secrets 密钥 pairing 配对 devices 设备 message 消息">
+    <div class="section-title"><span class="section-icon">🔒</span> Browser / Sandbox / Security</div>
+    <div class="cards">
       <div class="card" data-search="browser 浏览器 截图 导航 点击 输入 pdf tabs screenshot navigate click type">
         <h3>Browser 浏览器</h3>
         <p><code>browser start|stop|tabs|open|screenshot|snapshot|navigate|click|type|press|pdf</code></p>
@@ -564,32 +1019,9 @@ openclaw logs --limit &lt;n&gt;       # 限制行数</div>
     </div>
   </div>
 
-  <!-- I. 工作区文件 -->
-  <div class="section" data-section="workspace" data-search="工作区 文件 agents.md soul.md user.md identity.md memory.md tools.md heartbeat.md boot.md">
-    <div class="section-title">I. 工作区文件</div>
-    <div class="cards">
-      <div class="card table-card" data-search="AGENTS.md SOUL.md USER.md IDENTITY.md MEMORY.md TOOLS.md HEARTBEAT.md BOOT.md 代理 人设 语气 用户 偏好 名字 emoji 记忆 日志 工具 心跳 启动 检查">
-        <table>
-          <thead><tr><th>文件</th><th>用途</th></tr></thead>
-          <tbody>
-            <tr><td><code>AGENTS.md</code></td><td>代理操作指令</td></tr>
-            <tr><td><code>SOUL.md</code></td><td>人设、语气、边界</td></tr>
-            <tr><td><code>USER.md</code></td><td>用户信息偏好</td></tr>
-            <tr><td><code>IDENTITY.md</code></td><td>名字、emoji、主题</td></tr>
-            <tr><td><code>MEMORY.md</code></td><td>长期记忆（仅 DM）</td></tr>
-            <tr><td><code>memory/YYYY-MM-DD.md</code></td><td>每日记忆日志</td></tr>
-            <tr><td><code>TOOLS.md</code></td><td>本地工具笔记</td></tr>
-            <tr><td><code>HEARTBEAT.md</code></td><td>心跳检查清单</td></tr>
-            <tr><td><code>BOOT.md</code></td><td>启动检查清单</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- J. 排障速查 -->
-  <div class="section" data-section="troubleshoot" data-search="排障 故障 问题 排查 修复 解决 troubleshoot debug">
-    <div class="section-title">J. 排障速查</div>
+  <!-- 排障速查 -->
+  <div class="section" id="troubleshoot" data-section="advanced" data-search="排障 故障 问题 排查 修复 解决 troubleshoot debug">
+    <div class="section-title"><span class="section-icon">🔧</span> 排障速查</div>
     <div class="cards">
       <div class="card table-card" data-search="dm 没收到 消息 pairing approve 群 不回复 mentionPatterns 认证 过期 auth token gateway 挂了 doctor 记忆 索引 memory index 上下文 满 compact new 频道 断连 channels status probe 万能 修复">
         <table>
@@ -609,35 +1041,47 @@ openclaw logs --limit &lt;n&gt;       # 限制行数</div>
     </div>
   </div>
 
-  <!-- K. 关键路径 -->
-  <div class="section" data-section="config" data-search="路径 文件 目录 配置 工作区 凭据 日志 log credentials workspace agents">
-    <div class="section-title">K. 关键路径</div>
-    <div class="cards">
-      <div class="card table-card" data-search="openclaw.json 主配置 workspace 工作区 agents 代理 credentials 凭据 oauth api 日志 log gateway tmp">
-        <table>
-          <thead><tr><th>路径</th><th>用途</th></tr></thead>
-          <tbody>
-            <tr><td><code>~/.openclaw/openclaw.json</code></td><td>主配置文件</td></tr>
-            <tr><td><code>~/.openclaw/workspace/</code></td><td>默认工作区</td></tr>
-            <tr><td><code>~/.openclaw/agents/&lt;id&gt;/</code></td><td>代理状态</td></tr>
-            <tr><td><code>~/.openclaw/credentials/</code></td><td>OAuth / API 密钥</td></tr>
-            <tr><td><code>/tmp/openclaw/openclaw-YYYY-MM-DD.log</code></td><td>Gateway 日志</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
   <div class="no-results" id="noResults">没有找到匹配的内容，试试其他关键词？</div>
 </div>
 
 <script>
 (function() {
   var searchInput = document.getElementById('search');
-  var tags = document.querySelectorAll('.tag');
+  var tags = document.querySelectorAll('.header-nav-btn');
   var sections = document.querySelectorAll('.section');
+  var blockLabels = document.querySelectorAll('.block-label');
   var noResults = document.getElementById('noResults');
   var themeToggle = document.getElementById('themeToggle');
+  var quickRef = document.getElementById('quickRef');
+  var subNav = document.getElementById('subNav');
+
+  // Sub-nav configuration: section -> [{label, target (section id)}]
+  var subNavConfig = {
+    cli: [
+      { label: '📦 安装与启动', target: 'install' },
+      { label: '🌐 Gateway', target: 'gateway' },
+      { label: '📡 频道管理', target: 'channels' },
+      { label: '🤖 模型管理', target: 'models' },
+      { label: '⚙️ 配置管理', target: 'config' },
+      { label: '🛠 日常运维', target: 'ops' }
+    ],
+    session: [
+      { label: '⚡ Slash 命令', target: 'slash' }
+    ],
+    mechanism: [
+      { label: '🧠 System Prompt', target: 'system-prompt' },
+      { label: '📄 工作区文件', target: 'workspace' },
+      { label: '🪝 Hook 系统', target: 'hooks' },
+      { label: '📋 协议规范', target: 'protocols' },
+      { label: '📂 关键路径', target: 'paths' }
+    ],
+    advanced: [
+      { label: '🧩 Agents/Skills/Plugins', target: 'advanced-features' },
+      { label: '🔗 Hooks/Memory/Cron', target: 'hooks-cli' },
+      { label: '🔒 Browser/Sandbox/Security', target: 'browser-sandbox-security' },
+      { label: '🔧 排障速查', target: 'troubleshoot' }
+    ]
+  };
 
   // Theme
   var savedTheme = localStorage.getItem('oc-theme');
@@ -659,9 +1103,40 @@ openclaw logs --limit &lt;n&gt;       # 限制行数</div>
       tags.forEach(function(t) { t.classList.remove('active'); });
       tag.classList.add('active');
       activeSection = tag.dataset.section;
+      buildSubNav(activeSection);
       applyFilters();
     });
   });
+
+  // Build sub-nav
+  function buildSubNav(section) {
+    subNav.innerHTML = '';
+    subNav.classList.remove('visible');
+    if (section === 'all' || !subNavConfig[section]) return;
+
+    var items = subNavConfig[section];
+    items.forEach(function(item) {
+      var btn = document.createElement('button');
+      btn.className = 'sub-nav-btn';
+      btn.textContent = item.label;
+      btn.dataset.target = item.target;
+      btn.addEventListener('click', function() {
+        // Toggle active state
+        var wasActive = btn.classList.contains('active');
+        subNav.querySelectorAll('.sub-nav-btn').forEach(function(b) { b.classList.remove('active'); });
+        if (!wasActive) {
+          btn.classList.add('active');
+        }
+        // Scroll to section
+        var target = document.getElementById(item.target);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      subNav.appendChild(btn);
+    });
+    subNav.classList.add('visible');
+  }
 
   // Search
   searchInput.addEventListener('input', function() {
@@ -671,6 +1146,23 @@ openclaw logs --limit &lt;n&gt;       # 限制行数</div>
   function applyFilters() {
     var query = searchInput.value.trim().toLowerCase();
     var anyVisible = false;
+
+    // Show/hide quick reference
+    if (activeSection === 'all' && !query) {
+      quickRef.classList.remove('hidden');
+    } else {
+      quickRef.classList.add('hidden');
+    }
+
+    // Show/hide block labels
+    blockLabels.forEach(function(label) {
+      var blockSection = label.id.replace('block-', '');
+      if (activeSection === 'all' || activeSection === blockSection) {
+        label.classList.remove('hidden');
+      } else {
+        label.classList.add('hidden');
+      }
+    });
 
     sections.forEach(function(section) {
       var sectionMatch = activeSection === 'all' || section.dataset.section === activeSection;
@@ -703,8 +1195,32 @@ openclaw logs --limit &lt;n&gt;       # 限制行数</div>
       if (sectionHasMatch) anyVisible = true;
     });
 
+    // Hide block labels if all their sections are hidden
+    if (query) {
+      blockLabels.forEach(function(label) {
+        var blockSection = label.id.replace('block-', '');
+        var hasVisibleSection = false;
+        sections.forEach(function(s) {
+          if (s.dataset.section === blockSection && !s.classList.contains('hidden')) {
+            hasVisibleSection = true;
+          }
+        });
+        label.classList.toggle('hidden', !hasVisibleSection);
+      });
+    }
+
     noResults.style.display = anyVisible ? 'none' : 'block';
   }
+
+  // Quick reference card click → jump to section
+  document.querySelectorAll('.qr-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var target = document.getElementById(card.dataset.jump);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
 
   // Keyboard shortcut: / to focus search
   document.addEventListener('keydown', function(e) {
