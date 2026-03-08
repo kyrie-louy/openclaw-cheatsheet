@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw 速查表</title>
+<meta name="description" content="OpenClaw 速查表 - 按使用场景组织的中文快速参考，突出免 onboard 的精准操作命令">
+<meta name="keywords" content="OpenClaw, cheatsheet, 速查表, AI, CLI, channels, models, gateway">
+<meta property="og:title" content="OpenClaw 速查表">
+<meta property="og:description" content="按"我想做什么"组织 · 突出免 onboard 的精准操作命令">
+<meta property="og:type" content="website">
+<style>
+:root {
+  --bg: #faf8f5;
+  --card-bg: #ffffff;
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --accent: #da7756;
+  --accent-light: #f5e6df;
+  --border: #e5e0da;
+  --tag-bg: #f0ebe5;
+  --code-bg: #f5f2ee;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  --radius: 8px;
+}
+
+[data-theme="dark"] {
+  --bg: #1a1a1a;
+  --card-bg: #252525;
+  --text: #e8e4e0;
+  --text-secondary: #aaa;
+  --accent: #e08a6d;
+  --accent-light: #3a2a22;
+  --border: #383838;
+  --tag-bg: #333;
+  --code-bg: #2a2a2a;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Controls */
+.controls {
+  max-width: 900px;
+  margin: 1rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.search-box {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.6rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box:focus { border-color: var(--accent); }
+.search-box::placeholder { color: var(--text-secondary); opacity: 0.7; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.tag {
+  padding: 0.3rem 0.7rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  user-select: none;
+}
+.tag:hover { border-color: var(--accent); color: var(--accent); }
+.tag.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.theme-btn {
+  padding: 0.3rem 0.7rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+.theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Main */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 3rem;
+}
+
+/* Section */
+.section {
+  margin-bottom: 1.5rem;
+}
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--accent-light);
+}
+
+/* Cards grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.15s, opacity 0.2s;
+}
+.card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.card h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.card p, .card li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.card ul { list-style: none; padding: 0; }
+.card li { padding: 0.15rem 0; }
+.card code {
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 0.8rem;
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  word-break: break-all;
+}
+.card .tip {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--accent-light);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.card .prompt-block {
+  margin: 0.3rem 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--code-bg);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Table-style card */
+.table-card {
+  grid-column: 1 / -1;
+}
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.table-card th {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 2px solid var(--border);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.table-card td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.table-card tr:last-child td { border-bottom: none; }
+.table-card code {
+  font-family: "SF Mono", "Fira Code", "Cascadia Code", monospace;
+  font-size: 0.8rem;
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+/* No results */
+.no-results {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+  display: none;
+}
+
+/* Hidden */
+.hidden { display: none !important; }
+
+/* Print */
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .controls, .theme-btn { display: none !important; }
+  .header { padding: 0.5rem 0; }
+  .header h1 { font-size: 16pt; }
+  .main { padding: 0; }
+  .section { page-break-inside: avoid; margin-bottom: 1rem; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .table-card { grid-column: 1 / -1; }
+  [data-theme="dark"] { --bg: #fff; --card-bg: #fff; --text: #000; --text-secondary: #333; --border: #ccc; --code-bg: #f0f0f0; --accent-light: #f5e6df; }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 { font-size: 1.4rem; }
+  .cards { grid-template-columns: 1fr; }
+  .controls { flex-direction: column; }
+  .search-box { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>OpenClaw 速查表</h1>
+  <p>按"我想做什么"组织 · 突出免 onboard 的精准操作命令</p>
+</div>
+
+<div class="controls">
+  <input type="text" class="search-box" placeholder="搜索：输入中文关键词或英文命令..." id="search">
+  <div class="tags" id="tags">
+    <span class="tag active" data-section="all">全部</span>
+    <span class="tag" data-section="quick-start">快速上手</span>
+    <span class="tag" data-section="channels">频道管理</span>
+    <span class="tag" data-section="models">模型管理</span>
+    <span class="tag" data-section="slash">Slash 命令</span>
+    <span class="tag" data-section="config">配置管理</span>
+    <span class="tag" data-section="gateway">Gateway</span>
+    <span class="tag" data-section="advanced">高级功能</span>
+    <span class="tag" data-section="workspace">工作区文件</span>
+    <span class="tag" data-section="troubleshoot">排障速查</span>
+  </div>
+  <button class="theme-btn" id="themeToggle" title="切换主题">🌙</button>
+</div>
+
+<div class="main" id="main">
+
+  <!-- A. 快速上手 -->
+  <div class="section" data-section="quick-start" data-search="安装 启动 开始 入门 install npm onboard 首次 设置 gateway tui dashboard">
+    <div class="section-title">A. 快速上手</div>
+    <div class="cards">
+      <div class="card" data-search="安装 install npm 更新 update">
+        <h3>安装 / 更新</h3>
+        <div class="prompt-block">npm install -g openclaw@latest</div>
+      </div>
+      <div class="card" data-search="首次 设置 onboard 初始化 快速 quickstart 跳过 频道 skip">
+        <h3>首次设置</h3>
+        <div class="prompt-block">openclaw onboard --install-daemon</div>
+        <p><code>--flow quickstart</code> 快速模式<br><code>--skip-channels</code> 跳过频道配置</p>
+      </div>
+      <div class="card" data-search="启动 gateway 网关 端口 port">
+        <h3>启动 Gateway</h3>
+        <div class="prompt-block">openclaw gateway --port 18789</div>
+      </div>
+      <div class="card" data-search="tui 终端 界面 交互">
+        <h3>TUI 终端界面</h3>
+        <div class="prompt-block">openclaw tui</div>
+      </div>
+      <div class="card" data-search="仪表盘 dashboard 面板">
+        <h3>仪表盘</h3>
+        <div class="prompt-block">openclaw dashboard</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. 频道管理 -->
+  <div class="section" data-section="channels" data-search="频道 channel 通道 消息 聊天 添加 删除 免onboard 不用onboard">
+    <div class="section-title">B. 频道管理 — 核心痛点：不用 onboard 也能增删频道</div>
+    <div class="cards">
+      <div class="card table-card" data-search="查看 列表 list 状态 status 检查 健康 probe 日志 logs">
+        <h3>查看与诊断</h3>
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw channels list</code></td><td>查看已配置频道</td></tr>
+            <tr><td><code>openclaw channels status --probe</code></td><td>检查频道健康状态</td></tr>
+            <tr><td><code>openclaw channels logs --channel &lt;name&gt;</code></td><td>查看某频道日志</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card table-card" data-search="添加 add telegram discord slack signal googlechat msteams whatsapp 交互 非交互 token 多账号 account">
+        <h3>添加频道（免 onboard）</h3>
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw channels add</code></td><td>交互式向导（无参数）</td></tr>
+            <tr><td><code>openclaw channels add --channel telegram --token $TOKEN</code></td><td>非交互添加 Telegram</td></tr>
+            <tr><td><code>openclaw channels add --channel discord --token $TOKEN</code></td><td>非交互添加 Discord</td></tr>
+            <tr><td><code>openclaw channels add --channel slack</code></td><td>添加 Slack</td></tr>
+            <tr><td><code>openclaw channels add --channel signal</code></td><td>添加 Signal</td></tr>
+            <tr><td><code>openclaw channels add --channel googlechat</code></td><td>添加 Google Chat</td></tr>
+            <tr><td><code>openclaw channels add --channel msteams</code></td><td>添加 MS Teams</td></tr>
+            <tr><td><code>openclaw channels add --channel telegram \<br>  --account alerts --name "Alerts Bot" --token $TOKEN</code></td><td>多账号场景</td></tr>
+          </tbody>
+        </table>
+        <div class="tip">支持的频道：whatsapp, telegram, discord, googlechat, slack, mattermost, signal, imessage, msteams</div>
+      </div>
+      <div class="card table-card" data-search="删除 remove 登录 login 登出 logout whatsapp qr 二维码">
+        <h3>删除 / 登录登出</h3>
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw channels remove --channel discord</code></td><td>移除频道</td></tr>
+            <tr><td><code>openclaw channels remove --channel discord --delete</code></td><td>移除并删除数据</td></tr>
+            <tr><td><code>openclaw channels login</code></td><td>WhatsApp QR 登录</td></tr>
+            <tr><td><code>openclaw channels logout</code></td><td>退出登录</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. 模型管理 -->
+  <div class="section" data-section="models" data-search="模型 model 切换 设置 认证 auth 扫描 scan fallback">
+    <div class="section-title">C. 模型管理</div>
+    <div class="cards">
+      <div class="card table-card" data-search="列表 list 状态 status 设置 set 图像 image scan 扫描 probe">
+        <h3>查看与切换</h3>
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw models list --all</code></td><td>列出所有可用模型</td></tr>
+            <tr><td><code>openclaw models status --probe</code></td><td>检查模型状态</td></tr>
+            <tr><td><code>openclaw models set &lt;model&gt;</code></td><td>设置默认模型</td></tr>
+            <tr><td><code>openclaw models set-image &lt;model&gt;</code></td><td>设置图像模型</td></tr>
+            <tr><td><code>openclaw models scan</code></td><td>扫描可用模型</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card table-card" data-search="fallback 回退 备选 add remove clear aliases 别名 alias">
+        <h3>Fallback 与别名</h3>
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw models fallbacks add/remove/list/clear</code></td><td>文本模型回退链</td></tr>
+            <tr><td><code>openclaw models image-fallbacks add/remove/list/clear</code></td><td>图像模型回退链</td></tr>
+            <tr><td><code>openclaw models aliases add &lt;alias&gt; &lt;model&gt;</code></td><td>设置模型别名</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card table-card" data-search="认证 auth token anthropic provider 提供商 api key 密钥">
+        <h3>认证管理</h3>
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw models auth setup-token</code></td><td>设置 Anthropic 认证</td></tr>
+            <tr><td><code>openclaw models auth add --provider &lt;name&gt;</code></td><td>添加其他提供商认证</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" data-search="会话 临时 切换 slash model">
+        <h3>会话内临时切换</h3>
+        <div class="prompt-block">/model &lt;model&gt;</div>
+        <div class="tip">仅对当前会话生效，不改变全局设置</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D. 会话内 Slash 命令 -->
+  <div class="section" data-section="slash" data-search="slash 命令 会话 斜杠 command">
+    <div class="section-title">D. 会话内 Slash 命令</div>
+    <div class="cards">
+      <div class="card table-card" data-search="status model new reset compact context stop config debug think verbose send tts subagents 状态 模型 新会话 重置 压缩 上下文 中断 配置 调试 推理 发送 语音 子代理">
+        <table>
+          <thead><tr><th>命令</th><th>作用</th><th>什么时候用</th></tr></thead>
+          <tbody>
+            <tr><td><code>/status</code></td><td>会话健康 + 上下文使用</td><td>想看当前状态</td></tr>
+            <tr><td><code>/model &lt;model&gt;</code></td><td>切换模型</td><td>换更强/更快的模型</td></tr>
+            <tr><td><code>/model list</code></td><td>列出可用模型</td><td>不确定模型名时</td></tr>
+            <tr><td><code>/new [model]</code></td><td>开启新会话</td><td>换任务时</td></tr>
+            <tr><td><code>/reset</code></td><td>重置（同 /new）</td><td>换任务时</td></tr>
+            <tr><td><code>/compact [指令]</code></td><td>压缩上下文</td><td>对话太长、快满时</td></tr>
+            <tr><td><code>/context list|detail|json</code></td><td>上下文详情</td><td>查看上下文占用</td></tr>
+            <tr><td><code>/stop</code></td><td>中断运行</td><td>想停止当前操作</td></tr>
+            <tr><td><code>/config</code></td><td>持久化配置变更</td><td>修改持久设置</td></tr>
+            <tr><td><code>/debug</code></td><td>运行时配置覆盖</td><td>需 <code>commands.debug: true</code></td></tr>
+            <tr><td><code>/think</code></td><td>推理模式</td><td>需要深度思考时</td></tr>
+            <tr><td><code>/verbose</code></td><td>详细模式</td><td>查看更多推理细节</td></tr>
+            <tr><td><code>/send on|off|inherit</code></td><td>发送开关</td><td>控制消息发送</td></tr>
+            <tr><td><code>/tts on|off</code></td><td>语音开关</td><td>开关文字转语音</td></tr>
+            <tr><td><code>/subagents list|stop|log|info|send</code></td><td>子代理管理</td><td>管理运行中的子代理</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- E. 配置管理 -->
+  <div class="section" data-section="config" data-search="配置 config 设置 免onboard 不用onboard 精准 操作 configure">
+    <div class="section-title">E. 配置管理 — 免 onboard 的精准操作</div>
+    <div class="cards">
+      <div class="card table-card" data-search="get set unset validate file 获取 设置 取消 验证 文件 路径 交互 向导 configure">
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw config get &lt;path&gt;</code></td><td>获取某个配置项</td></tr>
+            <tr><td><code>openclaw config set &lt;path&gt; &lt;value&gt;</code></td><td>设置某个配置项</td></tr>
+            <tr><td><code>openclaw config unset &lt;path&gt;</code></td><td>取消某个配置项</td></tr>
+            <tr><td><code>openclaw config file</code></td><td>查看配置文件路径</td></tr>
+            <tr><td><code>openclaw config validate</code></td><td>验证配置合法性</td></tr>
+            <tr><td><code>openclaw configure</code></td><td>交互式配置向导</td></tr>
+          </tbody>
+        </table>
+        <div class="tip">配置文件位于 <code>~/.openclaw/openclaw.json</code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F. Gateway 管理 -->
+  <div class="section" data-section="gateway" data-search="gateway 网关 服务 管理 日志 logs">
+    <div class="section-title">F. Gateway 管理</div>
+    <div class="cards">
+      <div class="card table-card" data-search="start stop restart status 启动 停止 重启 状态 install uninstall 安装 卸载 health probe discover 健康 探测 发现">
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw gateway start|stop|restart</code></td><td>服务管理</td></tr>
+            <tr><td><code>openclaw gateway status</code></td><td>状态检查</td></tr>
+            <tr><td><code>openclaw gateway install|uninstall</code></td><td>安装/卸载服务</td></tr>
+            <tr><td><code>openclaw gateway health|probe|discover</code></td><td>健康检查 / 探测 / 发现</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" data-search="日志 logs follow json limit 跟踪 实时">
+        <h3>日志查看</h3>
+        <div class="prompt-block">openclaw logs --follow          # 实时跟踪
+openclaw logs --json            # JSON 格式
+openclaw logs --limit &lt;n&gt;       # 限制行数</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- G. 日常运维 -->
+  <div class="section" data-section="advanced" data-search="运维 诊断 修复 更新 会话 profile 隔离">
+    <div class="section-title">G. 日常运维</div>
+    <div class="cards">
+      <div class="card table-card" data-search="doctor 修复 deep yes status 诊断 health 健康 update 更新 sessions 会话 active json profile 配置 隔离">
+        <table>
+          <thead><tr><th>命令</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>openclaw doctor --deep --yes</code></td><td>万能修复（自动确认）</td></tr>
+            <tr><td><code>openclaw status --all --deep</code></td><td>全面诊断</td></tr>
+            <tr><td><code>openclaw health --json</code></td><td>健康检查（JSON 格式）</td></tr>
+            <tr><td><code>openclaw update</code></td><td>更新版本</td></tr>
+            <tr><td><code>openclaw sessions [--active &lt;min&gt;] [--json]</code></td><td>会话管理</td></tr>
+            <tr><td><code>openclaw --profile &lt;name&gt;</code></td><td>隔离配置（多环境）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- H. 高级功能 -->
+  <div class="section" data-section="advanced" data-search="高级 agents skills plugins hooks memory cron browser sandbox security secrets pairing devices message 代理 技能 插件 钩子 记忆 定时 浏览器 沙箱 安全 密钥 配对 设备 消息">
+    <div class="section-title">H. 高级功能</div>
+    <div class="cards">
+      <div class="card" data-search="agents 代理 列表 添加 删除 绑定 agent bind unbind bindings">
+        <h3>Agents 代理</h3>
+        <p><code>agents list|add|delete</code><br><code>agents bind|unbind|bindings</code></p>
+      </div>
+      <div class="card" data-search="skills 技能 clawhub 安装 更新 同步 info check">
+        <h3>Skills 技能</h3>
+        <p><code>skills list|info|check</code><br>ClawHub: <code>clawhub install|update|sync</code></p>
+      </div>
+      <div class="card" data-search="plugins 插件 安装 启用 禁用 doctor install enable disable">
+        <h3>Plugins 插件</h3>
+        <p><code>plugins list|info|install|enable|disable|doctor</code></p>
+      </div>
+      <div class="card" data-search="hooks 钩子 启用 禁用 安装 更新 check enable disable">
+        <h3>Hooks 钩子</h3>
+        <p><code>hooks list|enable|disable|info|check|install|update</code></p>
+      </div>
+      <div class="card" data-search="memory 记忆 索引 搜索 index search status">
+        <h3>Memory 记忆</h3>
+        <p><code>memory status|index|search</code></p>
+      </div>
+      <div class="card" data-search="cron 定时 任务 计划 add edit rm enable disable runs run">
+        <h3>Cron 定时任务</h3>
+        <p><code>cron list|add|edit|rm|enable|disable|runs|run</code></p>
+      </div>
+      <div class="card" data-search="browser 浏览器 截图 导航 点击 输入 pdf tabs screenshot navigate click type">
+        <h3>Browser 浏览器</h3>
+        <p><code>browser start|stop|tabs|open|screenshot|snapshot|navigate|click|type|press|pdf</code></p>
+      </div>
+      <div class="card" data-search="sandbox 沙箱 隔离 recreate explain mode off non-main all">
+        <h3>Sandbox 沙箱</h3>
+        <p><code>sandbox list|recreate|explain</code><br>mode: <code>off</code> / <code>non-main</code> / <code>all</code></p>
+      </div>
+      <div class="card" data-search="security 安全 审计 audit deep fix">
+        <h3>Security 安全</h3>
+        <p><code>security audit [--deep] [--fix]</code></p>
+      </div>
+      <div class="card" data-search="secrets 密钥 秘密 reload audit configure apply">
+        <h3>Secrets 密钥管理</h3>
+        <p><code>secrets reload|audit|configure|apply</code></p>
+      </div>
+      <div class="card" data-search="pairing 配对 approve 审批 list">
+        <h3>Pairing 配对</h3>
+        <p><code>pairing list|approve</code></p>
+      </div>
+      <div class="card" data-search="devices 设备 审批 拒绝 移除 轮换 approve reject remove rotate revoke">
+        <h3>Devices 设备</h3>
+        <p><code>devices list|approve|reject|remove|rotate|revoke</code></p>
+      </div>
+      <div class="card" data-search="message 消息 发送 接收 搜索 send poll react edit delete pin search">
+        <h3>Message 消息</h3>
+        <p><code>message send|poll|react|edit|delete|pin|search</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- I. 工作区文件 -->
+  <div class="section" data-section="workspace" data-search="工作区 文件 agents.md soul.md user.md identity.md memory.md tools.md heartbeat.md boot.md">
+    <div class="section-title">I. 工作区文件</div>
+    <div class="cards">
+      <div class="card table-card" data-search="AGENTS.md SOUL.md USER.md IDENTITY.md MEMORY.md TOOLS.md HEARTBEAT.md BOOT.md 代理 人设 语气 用户 偏好 名字 emoji 记忆 日志 工具 心跳 启动 检查">
+        <table>
+          <thead><tr><th>文件</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>AGENTS.md</code></td><td>代理操作指令</td></tr>
+            <tr><td><code>SOUL.md</code></td><td>人设、语气、边界</td></tr>
+            <tr><td><code>USER.md</code></td><td>用户信息偏好</td></tr>
+            <tr><td><code>IDENTITY.md</code></td><td>名字、emoji、主题</td></tr>
+            <tr><td><code>MEMORY.md</code></td><td>长期记忆（仅 DM）</td></tr>
+            <tr><td><code>memory/YYYY-MM-DD.md</code></td><td>每日记忆日志</td></tr>
+            <tr><td><code>TOOLS.md</code></td><td>本地工具笔记</td></tr>
+            <tr><td><code>HEARTBEAT.md</code></td><td>心跳检查清单</td></tr>
+            <tr><td><code>BOOT.md</code></td><td>启动检查清单</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- J. 排障速查 -->
+  <div class="section" data-section="troubleshoot" data-search="排障 故障 问题 排查 修复 解决 troubleshoot debug">
+    <div class="section-title">J. 排障速查</div>
+    <div class="cards">
+      <div class="card table-card" data-search="dm 没收到 消息 pairing approve 群 不回复 mentionPatterns 认证 过期 auth token gateway 挂了 doctor 记忆 索引 memory index 上下文 满 compact new 频道 断连 channels status probe 万能 修复">
+        <table>
+          <thead><tr><th>问题</th><th>解决命令</th></tr></thead>
+          <tbody>
+            <tr><td>没收到 DM</td><td><code>openclaw pairing list</code> → approve</td></tr>
+            <tr><td>群里不回复</td><td>检查 <code>mentionPatterns</code> 配置</td></tr>
+            <tr><td>认证过期</td><td><code>openclaw models auth setup-token --provider anthropic</code></td></tr>
+            <tr><td>Gateway 挂了</td><td><code>openclaw doctor --deep</code></td></tr>
+            <tr><td>记忆没索引</td><td><code>openclaw memory index</code></td></tr>
+            <tr><td>上下文满了</td><td><code>/compact</code> 或 <code>/new</code></td></tr>
+            <tr><td>频道断连</td><td><code>openclaw channels status --probe</code></td></tr>
+            <tr><td>万能修复</td><td><code>openclaw doctor --deep --yes</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- K. 关键路径 -->
+  <div class="section" data-section="config" data-search="路径 文件 目录 配置 工作区 凭据 日志 log credentials workspace agents">
+    <div class="section-title">K. 关键路径</div>
+    <div class="cards">
+      <div class="card table-card" data-search="openclaw.json 主配置 workspace 工作区 agents 代理 credentials 凭据 oauth api 日志 log gateway tmp">
+        <table>
+          <thead><tr><th>路径</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>~/.openclaw/openclaw.json</code></td><td>主配置文件</td></tr>
+            <tr><td><code>~/.openclaw/workspace/</code></td><td>默认工作区</td></tr>
+            <tr><td><code>~/.openclaw/agents/&lt;id&gt;/</code></td><td>代理状态</td></tr>
+            <tr><td><code>~/.openclaw/credentials/</code></td><td>OAuth / API 密钥</td></tr>
+            <tr><td><code>/tmp/openclaw/openclaw-YYYY-MM-DD.log</code></td><td>Gateway 日志</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-results" id="noResults">没有找到匹配的内容，试试其他关键词？</div>
+</div>
+
+<script>
+(function() {
+  var searchInput = document.getElementById('search');
+  var tags = document.querySelectorAll('.tag');
+  var sections = document.querySelectorAll('.section');
+  var noResults = document.getElementById('noResults');
+  var themeToggle = document.getElementById('themeToggle');
+
+  // Theme
+  var savedTheme = localStorage.getItem('oc-theme');
+  if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeToggle.textContent = '☀️';
+  }
+  themeToggle.addEventListener('click', function() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+    themeToggle.textContent = isDark ? '🌙' : '☀️';
+    localStorage.setItem('oc-theme', isDark ? 'light' : 'dark');
+  });
+
+  // Tag filter
+  var activeSection = 'all';
+  tags.forEach(function(tag) {
+    tag.addEventListener('click', function() {
+      tags.forEach(function(t) { t.classList.remove('active'); });
+      tag.classList.add('active');
+      activeSection = tag.dataset.section;
+      applyFilters();
+    });
+  });
+
+  // Search
+  searchInput.addEventListener('input', function() {
+    applyFilters();
+  });
+
+  function applyFilters() {
+    var query = searchInput.value.trim().toLowerCase();
+    var anyVisible = false;
+
+    sections.forEach(function(section) {
+      var sectionMatch = activeSection === 'all' || section.dataset.section === activeSection;
+      if (!sectionMatch) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      if (!query) {
+        section.classList.remove('hidden');
+        section.querySelectorAll('.card').forEach(function(c) { c.classList.remove('hidden'); });
+        anyVisible = true;
+        return;
+      }
+
+      var sectionSearchData = (section.dataset.search || '').toLowerCase();
+      var cards = section.querySelectorAll('.card');
+      var sectionHasMatch = false;
+
+      cards.forEach(function(card) {
+        var cardText = (card.dataset.search || '').toLowerCase() + ' ' + card.textContent.toLowerCase();
+        var match = query.split(/\s+/).every(function(term) {
+          return cardText.indexOf(term) !== -1 || sectionSearchData.indexOf(term) !== -1;
+        });
+        card.classList.toggle('hidden', !match);
+        if (match) sectionHasMatch = true;
+      });
+
+      section.classList.toggle('hidden', !sectionHasMatch);
+      if (sectionHasMatch) anyVisible = true;
+    });
+
+    noResults.style.display = anyVisible ? 'none' : 'block';
+  }
+
+  // Keyboard shortcut: / to focus search
+  document.addEventListener('keydown', function(e) {
+    if (e.key === '/' && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+    if (e.key === 'Escape' && document.activeElement === searchInput) {
+      searchInput.value = '';
+      searchInput.blur();
+      applyFilters();
+    }
+  });
+})();
+</script>
+</body>
+</html>
